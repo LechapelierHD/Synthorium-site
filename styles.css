@@ -518,7 +518,14 @@ a.world-card:hover {
 
 .world-card--soon {
   opacity: 0.72;
-  cursor: default;
+}
+
+a.world-card--soon {
+  cursor: pointer;
+}
+
+a.world-card--soon:hover {
+  opacity: 0.9;
 }
 
 .world-card-body {
