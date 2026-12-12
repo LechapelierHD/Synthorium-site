@@ -465,14 +465,12 @@ function setupWorldsCatalog() {
   apply();
 }
 
-function setupSideRails() {
-  if (document.querySelector(".mw-rails")) return;
+function setupBackdrop() {
+  if (document.querySelector(".mw-backdrop")) return;
   const wrap = document.createElement("div");
-  wrap.className = "mw-rails";
+  wrap.className = "mw-backdrop";
   wrap.setAttribute("aria-hidden", "true");
-  wrap.innerHTML =
-    '<div class="mw-rail mw-rail--left"><img src="assets/mw-side.svg" alt=""></div>' +
-    '<div class="mw-rail mw-rail--right"><img src="assets/mw-side.svg" alt=""></div>';
+  wrap.innerHTML = '<img src="assets/mw-bg-multimonde.jpg" alt="">';
   document.body.prepend(wrap);
 }
 
@@ -480,4 +478,4 @@ setupLang();
 setupSearch();
 setupCopy();
 setupWorldsCatalog();
-setupSideRails();
+setupBackdrop();

@@ -41,90 +41,37 @@ body {
   isolation: isolate;
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--text);
-  background:
-    radial-gradient(ellipse 48% 55% at 0% 20%, rgba(99, 102, 241, 0.32), transparent 58%),
-    radial-gradient(ellipse 48% 55% at 100% 18%, rgba(34, 211, 238, 0.22), transparent 58%),
-    radial-gradient(ellipse 42% 45% at 100% 78%, rgba(52, 211, 153, 0.16), transparent 60%),
-    radial-gradient(ellipse 42% 45% at 0% 82%, rgba(79, 70, 229, 0.18), transparent 60%),
-    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(56, 189, 248, 0.08), transparent 55%),
-    linear-gradient(180deg, #07080f 0%, #0a0c14 50%, #07080f 100%);
-  background-attachment: fixed;
+  background: #07080f;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Side rails: original multiworld map — always visible on desktop */
-.mw-rails {
+/* Full multiworld art backdrop with travelers between worlds */
+.mw-backdrop {
   position: fixed;
   inset: 0;
-  pointer-events: none;
   z-index: 0;
+  pointer-events: none;
   overflow: hidden;
 }
 
-.mw-rail {
+.mw-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  transform: scale(1.04);
+  filter: saturate(1.12) contrast(1.05) brightness(0.92);
+}
+
+.mw-backdrop::after {
+  content: "";
   position: absolute;
-  top: 4vh;
-  bottom: 4vh;
-  width: clamp(160px, 18vw, 340px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 1;
-}
-
-.mw-rail--left {
-  left: 0.5rem;
+  inset: 0;
   background:
-    radial-gradient(ellipse 100% 45% at 35% 20%, rgba(52, 211, 153, 0.35), transparent 62%),
-    radial-gradient(ellipse 90% 40% at 25% 75%, rgba(99, 102, 241, 0.28), transparent 58%);
-}
-
-.mw-rail--right {
-  right: 0.5rem;
-  background:
-    radial-gradient(ellipse 100% 45% at 65% 25%, rgba(34, 211, 238, 0.32), transparent 62%),
-    radial-gradient(ellipse 90% 40% at 75% 80%, rgba(99, 102, 241, 0.24), transparent 58%);
-}
-
-.mw-rail img {
-  width: min(100%, 280px);
-  height: auto;
-  max-height: 92vh;
-  object-fit: contain;
-  opacity: 1;
-  filter:
-    drop-shadow(0 0 10px rgba(52, 211, 153, 0.45))
-    drop-shadow(0 0 22px rgba(34, 211, 238, 0.35))
-    brightness(1.15)
-    contrast(1.1);
-}
-
-.mw-rail--right img {
-  transform: scaleX(-1);
-}
-
-@media (max-width: 1099px) {
-  .mw-rails { display: none; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .mw-rail--left img {
-    animation: rail-float 16s ease-in-out infinite alternate;
-  }
-  .mw-rail--right img {
-    animation: rail-float-r 18s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes rail-float {
-  from { transform: translateY(0); }
-  to { transform: translateY(-20px); }
-}
-
-@keyframes rail-float-r {
-  from { transform: scaleX(-1) translateY(0); }
-  to { transform: scaleX(-1) translateY(-24px); }
+    linear-gradient(90deg, rgba(7, 8, 15, 0.28) 0%, rgba(7, 8, 15, 0.55) 22%, rgba(7, 8, 15, 0.72) 50%, rgba(7, 8, 15, 0.55) 78%, rgba(7, 8, 15, 0.28) 100%),
+    linear-gradient(180deg, rgba(7, 8, 15, 0.45) 0%, rgba(7, 8, 15, 0.35) 28%, rgba(7, 8, 15, 0.55) 70%, rgba(7, 8, 15, 0.82) 100%),
+    radial-gradient(ellipse 55% 40% at 50% 20%, rgba(52, 211, 153, 0.12), transparent 65%);
 }
 
 a { color: inherit; }
@@ -143,7 +90,7 @@ img { max-width: 100%; height: auto; display: block; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(7, 8, 15, 0.72);
+  background: rgba(7, 8, 15, 0.86);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
