@@ -494,7 +494,8 @@ img { max-width: 100%; height: auto; display: block; }
   object-fit: cover;
   object-position: center center;
   transform: scale(1.02);
-  transition: transform 0.4s var(--ease);
+  filter: brightness(1.08) contrast(1.06) saturate(1.08);
+  transition: transform 0.4s var(--ease), filter 0.4s ease;
 }
 
 .game-card-media--focus-right img { object-position: 78% center; }
@@ -942,7 +943,8 @@ img { max-width: 100%; height: auto; display: block; }
   object-fit: cover;
   object-position: center center;
   transform: scale(1.03);
-  transition: transform 0.4s var(--ease);
+  filter: brightness(1.08) contrast(1.06) saturate(1.08);
+  transition: transform 0.4s var(--ease), filter 0.4s ease;
 }
 
 .world-tile-media--focus-right img { object-position: 78% center; }
