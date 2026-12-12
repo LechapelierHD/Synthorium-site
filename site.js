@@ -2,44 +2,53 @@ const i18n = {
   en: {
     "nav.aria": "Navigation",
     "nav.worlds": "Worlds",
+    "nav.worldsAp": "Worlds (APWorlds)",
+    "nav.install": "Installation",
+    "nav.contribute": "Contribute",
     "nav.rules": "Rules",
     "nav.staff": "Staff",
     "nav.license": "License",
     "nav.joinDiscord": "Join Discord",
     "lang.aria": "Switch language to French",
-    "footer.disclaimer": "Synthorium Multiworld — Independent community project. Not affiliated with the official Archipelago Multiworld Randomizer team.",
+    "footer.disclaimer": "Synthorium Multiworld — Open-source community project (MIT License). Not affiliated with the official Archipelago team.",
 
     "home.title": "Synthorium Multiworld",
-    "home.heroTitle": "One seed binding <span class=\"gradient-text\">every world.</span>",
-    "home.heroSubtitle": "A chest here. A key elsewhere. Join a friendly Archipelago multiworld community that listens, fixes, and untangles your softlocks together.",
-    "home.exploreWorlds": "Explore Worlds",
-    "home.viewGithub": "View on GitHub",
-    "home.worldsHeading": "Available Worlds & Mods",
-    "home.worldsBadge": "ARCHIPELAGO COMPATIBLE",
-    "home.cardCta": "View Guide & APWorld →",
+    "home.compatBadge": "Compatible with Archipelago Multiworld",
+    "home.heroTitle": "Connect your favorite games into one multiworld",
+    "home.heroSubtitle": "A chest here. A key elsewhere. A friendly Archipelago community that listens, fixes, and untangles softlocks together.",
+    "home.exploreWorlds": "Explore APWorlds",
+    "home.catalogTitle": "World Catalog",
+    "home.catalogCount": "4 worlds available",
+    "home.searchPlaceholder": "Search a world…",
+    "home.cardDownload": "Download →",
+    "home.cardRepo": "View repo →",
 
     "home.re9.title": "Resident Evil 9 (Requiem)",
     "home.re9.badge": "WIP / ALPHA",
     "home.re9.desc": "Dedicated Archipelago client & launcher with comprehensive multiworld integration.",
-
     "home.re8.title": "Resident Evil 8 (Village)",
-    "home.re8.badge": "ARCHIPELAGO",
+    "home.re8.badge": "Beta",
     "home.re8.desc": "Exploration randomizer with items, keys, and progression dispersed across worlds.",
-
     "home.bs1.title": "BioShock Remastered",
-    "home.bs1.badge": "PLAYABLE",
+    "home.bs1.badge": "Playable",
     "home.bs1.desc": "Venture into Rapture with Plasmids, upgrades, and keys scattered across connected worlds.",
-
     "home.bs2.title": "BioShock 2 Remastered",
-    "home.bs2.badge": "IN DEVELOPMENT",
+    "home.bs2.badge": "In development",
     "home.bs2.desc": "Multiworld integration for BioShock 2 Remastered with custom item routing.",
 
-    "home.supportTitle": "Need Help or Softlocked?",
-    "home.supportBody": "Open a support ticket on Discord with your Seed, YAML, and logs. We listen, fix, and never judge your settings.",
-    "home.supportCta": "Open Discord Ticket",
+    "home.quickTitle": "Quick start",
+    "home.q1.title": "Install Archipelago",
+    "home.q1.body": "Download and install Archipelago, then launch the official launcher.",
+    "home.q2.title": "Add the .apworld",
+    "home.q2.body": "Place the .apworld file into Archipelago's custom_worlds folder.",
+    "home.q3.title": "Generate your YAML",
+    "home.q3.body": "Configure your options, generate the seed, and join the multiworld.",
 
+    "home.supportTitle": "Need help or softlocked?",
+    "home.supportBody": "Open a Discord ticket with your Seed, YAML, and logs. We listen, fix, and never judge.",
+    "home.supportCta": "Open Discord ticket",
     "home.communityTitle": "We listen. We fix. Together.",
-    "home.communityBody": "We won't judge your YAML. Whether you're new or a multiworld veteran, you belong here. Respect first, support second.",
+    "home.communityBody": "We won't judge your YAML. Whether you're new or a multiworld veteran, you belong here.",
 
     "worlds.title": "Worlds — Synthorium Multiworld",
     "worlds.eyebrow": "Catalog",
@@ -60,15 +69,12 @@ const i18n = {
     "requiem.title": "Resident Evil Requiem — Synthorium Multiworld",
     "requiem.intro": "Archipelago client and apworld for Resident Evil Requiem. Development updates, patches, and YAML options.",
     "requiem.body": "Connect Resident Evil Requiem into a multiworld seed. Use the options site to configure your YAML, then grab the client and apworld from the project repository.",
-
     "village.title": "Resident Evil Village — Synthorium Multiworld",
     "village.intro": "Archipelago client and apworld for Resident Evil Village. Development updates, patches, and YAML options.",
     "village.body": "Connect Resident Evil Village into a multiworld seed. Use the options site to configure your YAML, then grab the client and apworld from the project repository.",
-
     "bs1.title": "BioShock 1 Remake — Synthorium Multiworld",
     "bs1.intro": "Archipelago client and apworld for BioShock 1 Remake. Development updates, patches, and YAML options.",
     "bs1.body": "Connect BioShock Remastered into a multiworld seed. Use the options site to get the client and apworld from the project repository.",
-
     "bs2.title": "BioShock 2 Remastered — Synthorium Multiworld",
     "bs2.intro": "Archipelago client and apworld for BioShock 2 Remastered. Coming soon — development is in progress.",
     "bs2.body": "BioShock 2 Remastered will join Synthorium multiworld seeds. Client, apworld, and setup docs are not public yet — check Discord for development updates.",
@@ -117,44 +123,53 @@ const i18n = {
   fr: {
     "nav.aria": "Navigation",
     "nav.worlds": "Mondes",
+    "nav.worldsAp": "Mondes (APWorlds)",
+    "nav.install": "Installation",
+    "nav.contribute": "Contribuer",
     "nav.rules": "Règles",
     "nav.staff": "Staff",
     "nav.license": "Licence",
-    "nav.joinDiscord": "Rejoindre Discord",
+    "nav.joinDiscord": "Rejoindre le Discord",
     "lang.aria": "Passer en anglais",
-    "footer.disclaimer": "Synthorium Multiworld — Projet communautaire indépendant. Non affilié à l'équipe officielle d'Archipelago Multiworld Randomizer.",
+    "footer.disclaimer": "Synthorium Multiworld — Projet communautaire open-source (Licence MIT). Non affilié à l'équipe officielle Archipelago.",
 
     "home.title": "Synthorium Multiworld",
-    "home.heroTitle": "Une seed qui relie <span class=\"gradient-text\">tous les mondes.</span>",
-    "home.heroSubtitle": "Un coffre ici. Une clé ailleurs. Rejoins une communauté Archipelago multiworld bienveillante qui écoute, corrige et démêle tes softlocks ensemble.",
-    "home.exploreWorlds": "Explorer les mondes",
-    "home.viewGithub": "Voir sur GitHub",
-    "home.worldsHeading": "Mondes & Mods disponibles",
-    "home.worldsBadge": "COMPATIBLE ARCHIPELAGO",
-    "home.cardCta": "Voir le guide & APWorld →",
+    "home.compatBadge": "Compatible Archipelago Multiworld",
+    "home.heroTitle": "Connectez vos jeux préférés dans un seul multimonde",
+    "home.heroSubtitle": "Un coffre ici. Une clé ailleurs. Une communauté Archipelago qui écoute, corrige et démêle vos softlocks ensemble.",
+    "home.exploreWorlds": "Explorer les APWorlds",
+    "home.catalogTitle": "Catalogue des Mondes",
+    "home.catalogCount": "4 mondes disponibles",
+    "home.searchPlaceholder": "Rechercher un monde…",
+    "home.cardDownload": "Télécharger →",
+    "home.cardRepo": "Voir le dépôt →",
 
     "home.re9.title": "Resident Evil 9 (Requiem)",
     "home.re9.badge": "WIP / ALPHA",
     "home.re9.desc": "Client Archipelago dédié et launcher avec intégration multiworld complète.",
-
     "home.re8.title": "Resident Evil 8 (Village)",
-    "home.re8.badge": "ARCHIPELAGO",
+    "home.re8.badge": "Bêta",
     "home.re8.desc": "Randomizer d'exploration avec objets, clés et progression dispersés entre les mondes.",
-
     "home.bs1.title": "BioShock Remastered",
-    "home.bs1.badge": "JOUABLE",
+    "home.bs1.badge": "Jouable",
     "home.bs1.desc": "Plonge dans Rapture avec les Plasmides, améliorations et clés répartis entre les mondes connectés.",
-
     "home.bs2.title": "BioShock 2 Remastered",
-    "home.bs2.badge": "EN DÉVELOPPEMENT",
+    "home.bs2.badge": "En développement",
     "home.bs2.desc": "Intégration multiworld pour BioShock 2 Remastered avec routage d'objets personnalisé.",
 
-    "home.supportTitle": "Besoin d'aide ou softlock ?",
-    "home.supportBody": "Ouvre un ticket de support sur Discord avec ta Seed, ta YAML et tes logs. On écoute, on corrige, et on ne juge jamais tes réglages.",
-    "home.supportCta": "Ouvrir un ticket Discord",
+    "home.quickTitle": "Démarrage rapide",
+    "home.q1.title": "Installer Archipelago",
+    "home.q1.body": "Téléchargez et installez Archipelago, puis lancez le launcher officiel.",
+    "home.q2.title": "Ajouter le .apworld",
+    "home.q2.body": "Placez le fichier .apworld dans le dossier custom_worlds d'Archipelago.",
+    "home.q3.title": "Générer votre YAML",
+    "home.q3.body": "Configurez vos options, générez la seed et rejoignez le multimonde.",
 
+    "home.supportTitle": "Besoin d'aide ou softlock ?",
+    "home.supportBody": "Ouvre un ticket Discord avec ta Seed, ta YAML et tes logs. On écoute, on corrige, sans jugement.",
+    "home.supportCta": "Ouvrir un ticket Discord",
     "home.communityTitle": "On écoute. On corrige. Ensemble.",
-    "home.communityBody": "On ne jugera pas ta YAML. Que tu sois débutant ou vétéran multiworld, tu as ta place ici. Le respect d'abord, le support ensuite.",
+    "home.communityBody": "On ne jugera pas ta YAML. Débutant ou vétéran multiworld, tu as ta place ici.",
 
     "worlds.title": "Mondes — Synthorium Multiworld",
     "worlds.eyebrow": "Catalogue",
@@ -175,15 +190,12 @@ const i18n = {
     "requiem.title": "Resident Evil Requiem — Synthorium Multiworld",
     "requiem.intro": "Client Archipelago et apworld pour Resident Evil Requiem. Mises à jour, patchs et options YAML.",
     "requiem.body": "Connecte Resident Evil Requiem à une seed multiworld. Configure ta YAML sur le site d'options, puis récupère le client et l'apworld dans le dépôt du projet.",
-
     "village.title": "Resident Evil Village — Synthorium Multiworld",
     "village.intro": "Client Archipelago et apworld pour Resident Evil Village. Mises à jour, patchs et options YAML.",
     "village.body": "Connecte Resident Evil Village à une seed multiworld. Configure ta YAML sur le site d'options, puis récupère le client et l'apworld dans le dépôt du projet.",
-
     "bs1.title": "BioShock 1 Remake — Synthorium Multiworld",
     "bs1.intro": "Client Archipelago et apworld pour BioShock 1 Remake. Mises à jour, patchs et options YAML.",
     "bs1.body": "Connecte BioShock Remastered à une seed multiworld. Utilise le site d'options pour récupérer le client et l'apworld dans le dépôt du projet.",
-
     "bs2.title": "BioShock 2 Remastered — Synthorium Multiworld",
     "bs2.intro": "Client Archipelago et apworld pour BioShock 2 Remastered. Bientôt — développement en cours.",
     "bs2.body": "BioShock 2 Remastered rejoindra les seeds multiworld Synthorium. Client, apworld et docs ne sont pas encore publics — suis les actus sur Discord.",
@@ -238,7 +250,7 @@ function readLang() {
     const saved = localStorage.getItem(LANG_KEY);
     if (saved === "fr" || saved === "en") return saved;
   } catch (_) {}
-  return "en";
+  return "fr";
 }
 
 function writeLang(lang) {
@@ -248,7 +260,7 @@ function writeLang(lang) {
 }
 
 function applyLang(lang) {
-  const pack = i18n[lang] || i18n.en;
+  const pack = i18n[lang] || i18n.fr;
   document.documentElement.lang = lang;
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -267,6 +279,12 @@ function applyLang(lang) {
     const key = el.getAttribute("data-i18n-aria");
     const value = pack[key];
     if (value != null) el.setAttribute("aria-label", value);
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    const value = pack[key];
+    if (value != null) el.setAttribute("placeholder", value);
   });
 
   const titleKey = document.body.getAttribute("data-i18n-title");
@@ -295,4 +313,33 @@ function setupLang() {
   });
 }
 
+function setupSearch() {
+  const input = document.querySelector("[data-world-search]");
+  const cards = document.querySelectorAll("[data-world-grid] .game-card");
+  if (!input || !cards.length) return;
+
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    cards.forEach((card) => {
+      const name = (card.getAttribute("data-world-name") || "").toLowerCase();
+      const text = card.textContent.toLowerCase();
+      card.style.display = !q || name.includes(q) || text.includes(q) ? "" : "none";
+    });
+  });
+}
+
+function setupCopy() {
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const value = btn.getAttribute("data-copy") || "";
+      if (!value || !navigator.clipboard) return;
+      navigator.clipboard.writeText(value).catch(() => {});
+    });
+  });
+}
+
 setupLang();
+setupSearch();
+setupCopy();
