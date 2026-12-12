@@ -465,7 +465,19 @@ function setupWorldsCatalog() {
   apply();
 }
 
+function setupSideRails() {
+  if (document.querySelector(".mw-rails")) return;
+  const wrap = document.createElement("div");
+  wrap.className = "mw-rails";
+  wrap.setAttribute("aria-hidden", "true");
+  wrap.innerHTML =
+    '<div class="mw-rail mw-rail--left"><img src="assets/mw-side.svg" alt=""></div>' +
+    '<div class="mw-rail mw-rail--right"><img src="assets/mw-side.svg" alt=""></div>';
+  document.body.prepend(wrap);
+}
+
 setupLang();
 setupSearch();
 setupCopy();
 setupWorldsCatalog();
+setupSideRails();

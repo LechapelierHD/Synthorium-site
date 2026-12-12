@@ -53,73 +53,78 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Side rails: original multiworld map (islands + portals + links) */
-body::before,
-body::after {
-  content: "";
+/* Side rails: original multiworld map */
+.mw-rails {
   position: fixed;
-  top: 0;
-  bottom: 0;
-  width: clamp(190px, 17vw, 320px);
+  inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  background-repeat: no-repeat, no-repeat, no-repeat;
-  background-size: auto 100%, 180% 180%, 140% 140%;
+  overflow: hidden;
 }
 
-body::before {
+.mw-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(140px, 16vw, 300px);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  opacity: 0.95;
+}
+
+.mw-rail--left {
   left: 0;
-  background-image:
-    linear-gradient(90deg, rgba(7, 8, 15, 0.05) 0%, rgba(7, 8, 15, 0.55) 55%, rgba(7, 8, 15, 0.97) 100%),
-    url("assets/mw-side.svg"),
-    radial-gradient(ellipse 80% 50% at 20% 30%, rgba(52, 211, 153, 0.18), transparent 60%);
-  background-position: center, left -10px top, left top;
-  box-shadow: inset -36px 0 50px rgba(7, 8, 15, 0.55);
+  background:
+    radial-gradient(ellipse 90% 40% at 30% 20%, rgba(52, 211, 153, 0.22), transparent 60%),
+    radial-gradient(ellipse 80% 35% at 20% 75%, rgba(99, 102, 241, 0.18), transparent 55%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 55%, transparent 100%);
 }
 
-body::after {
+.mw-rail--right {
   right: 0;
-  background-image:
-    linear-gradient(270deg, rgba(7, 8, 15, 0.05) 0%, rgba(7, 8, 15, 0.55) 55%, rgba(7, 8, 15, 0.97) 100%),
-    url("assets/mw-side.svg"),
-    radial-gradient(ellipse 80% 50% at 80% 35%, rgba(34, 211, 238, 0.16), transparent 60%);
-  background-position: center, right -10px top, right top;
+  background:
+    radial-gradient(ellipse 90% 40% at 70% 25%, rgba(34, 211, 238, 0.2), transparent 60%),
+    radial-gradient(ellipse 80% 35% at 80% 80%, rgba(99, 102, 241, 0.16), transparent 55%);
+  mask-image: linear-gradient(270deg, #000 0%, #000 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 55%, transparent 100%);
+}
+
+.mw-rail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 1;
+  filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.25));
+}
+
+.mw-rail--right img {
   transform: scaleX(-1);
-  box-shadow: inset 36px 0 50px rgba(7, 8, 15, 0.55);
 }
 
-@media (min-width: 1280px) {
-  body::before,
-  body::after { opacity: 0.85; }
+@media (max-width: 999px) {
+  .mw-rails { display: none; }
 }
 
-@media (min-width: 1600px) {
-  body::before,
-  body::after {
-    width: clamp(220px, 19vw, 360px);
-    opacity: 1;
+@media (prefers-reduced-motion: no-preference) {
+  .mw-rail--left img {
+    animation: rail-float 16s ease-in-out infinite alternate;
+  }
+  .mw-rail--right img {
+    animation: rail-float-r 18s ease-in-out infinite alternate;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-width: 1280px) {
-  body::before {
-    animation: side-drift 18s ease-in-out infinite alternate;
-  }
-  body::after {
-    animation: side-drift-r 20s ease-in-out infinite alternate;
-  }
+@keyframes rail-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-28px); }
 }
 
-@keyframes side-drift {
-  from { background-position: center, left -10px top, left top; }
-  to { background-position: center, left -10px -24px, left top; }
-}
-
-@keyframes side-drift-r {
-  from { background-position: center, right -10px top, right top; }
-  to { background-position: center, right -10px -28px, right top; }
+@keyframes rail-float-r {
+  from { transform: scaleX(-1) translateY(0); }
+  to { transform: scaleX(-1) translateY(-32px); }
 }
 
 a { color: inherit; }
