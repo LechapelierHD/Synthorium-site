@@ -492,7 +492,17 @@ img { max-width: 100%; height: auto; display: block; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 25%;
   transition: transform 0.35s var(--ease);
+}
+
+.game-card-media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 45%;
+  background: linear-gradient(180deg, transparent, rgba(7, 8, 15, 0.55));
+  pointer-events: none;
 }
 
 .game-card:hover .game-card-media img {
@@ -913,6 +923,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .world-tile-media {
+  position: relative;
   display: block;
   aspect-ratio: 16 / 10;
   overflow: hidden;
@@ -923,7 +934,17 @@ img { max-width: 100%; height: auto; display: block; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 25%;
   transition: transform 0.35s var(--ease);
+}
+
+.world-tile-media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 45%;
+  background: linear-gradient(180deg, transparent, rgba(7, 8, 15, 0.55));
+  pointer-events: none;
 }
 
 .world-tile:hover .world-tile-media img {
