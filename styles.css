@@ -483,7 +483,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 .game-card-media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   background: #0a0d14;
   overflow: hidden;
 }
@@ -492,21 +492,27 @@ img { max-width: 100%; height: auto; display: block; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
-  transition: transform 0.35s var(--ease);
+  object-position: center center;
+  transform: scale(1.02);
+  transition: transform 0.4s var(--ease);
 }
+
+.game-card-media--focus-right img { object-position: 78% center; }
+.game-card-media--focus-center img { object-position: center 30%; }
+.game-card-media--focus-left img { object-position: 22% center; }
 
 .game-card-media::after {
   content: "";
   position: absolute;
-  inset: auto 0 0;
-  height: 45%;
-  background: linear-gradient(180deg, transparent, rgba(7, 8, 15, 0.55));
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 45%, rgba(7, 8, 15, 0.72) 100%),
+    linear-gradient(90deg, rgba(7, 8, 15, 0.18), transparent 35%);
   pointer-events: none;
 }
 
 .game-card:hover .game-card-media img {
-  transform: scale(1.04);
+  transform: scale(1.08);
 }
 
 .game-card-body {
@@ -925,7 +931,7 @@ img { max-width: 100%; height: auto; display: block; }
 .world-tile-media {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #0a0d14;
 }
@@ -934,21 +940,27 @@ img { max-width: 100%; height: auto; display: block; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
-  transition: transform 0.35s var(--ease);
+  object-position: center center;
+  transform: scale(1.03);
+  transition: transform 0.4s var(--ease);
 }
+
+.world-tile-media--focus-right img { object-position: 78% center; }
+.world-tile-media--focus-center img { object-position: center 28%; }
+.world-tile-media--focus-left img { object-position: 22% center; }
 
 .world-tile-media::after {
   content: "";
   position: absolute;
-  inset: auto 0 0;
-  height: 45%;
-  background: linear-gradient(180deg, transparent, rgba(7, 8, 15, 0.55));
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 40%, rgba(7, 8, 15, 0.75) 100%),
+    linear-gradient(90deg, rgba(7, 8, 15, 0.2), transparent 40%);
   pointer-events: none;
 }
 
 .world-tile:hover .world-tile-media img {
-  transform: scale(1.04);
+  transform: scale(1.08);
 }
 
 .world-tile-body {
