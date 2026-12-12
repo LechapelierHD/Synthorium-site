@@ -50,10 +50,23 @@ const i18n = {
     "home.communityTitle": "We listen. We fix. Together.",
     "home.communityBody": "We won't judge your YAML. Whether you're new or a multiworld veteran, you belong here.",
 
+    "nav.home": "Home",
     "worlds.title": "Worlds — Synthorium Multiworld",
     "worlds.eyebrow": "Catalog",
     "worlds.heading": "Worlds",
     "worlds.intro": "Multiworld projects connected to Synthorium.",
+    "worlds.searchPlaceholder": "Search worlds, games, or creators…",
+    "worlds.filterAll": "All",
+    "worlds.filterPlayable": "Playable",
+    "worlds.filterDev": "In Development",
+    "worlds.filterSoon": "Coming Soon",
+    "worlds.sortLabel": "Sort by:",
+    "worlds.sortLatest": "Latest",
+    "worlds.sortName": "Name",
+    "worlds.sortStars": "Popular",
+    "worlds.createdBy": "Created by",
+    "worlds.download": "Download →",
+    "worlds.viewRepo": "View repository →",
     "tag.playable": "Playable",
     "tag.unstable": "Unstable Build",
     "tag.beta": "Beta",
@@ -171,10 +184,23 @@ const i18n = {
     "home.communityTitle": "On écoute. On corrige. Ensemble.",
     "home.communityBody": "On ne jugera pas ta YAML. Débutant ou vétéran multiworld, tu as ta place ici.",
 
+    "nav.home": "Accueil",
     "worlds.title": "Mondes — Synthorium Multiworld",
     "worlds.eyebrow": "Catalogue",
     "worlds.heading": "Mondes",
     "worlds.intro": "Projets multiworld liés à Synthorium.",
+    "worlds.searchPlaceholder": "Rechercher un monde, un jeu ou un créateur…",
+    "worlds.filterAll": "Tous",
+    "worlds.filterPlayable": "Jouables",
+    "worlds.filterDev": "En développement",
+    "worlds.filterSoon": "Bientôt",
+    "worlds.sortLabel": "Trier :",
+    "worlds.sortLatest": "Récent",
+    "worlds.sortName": "Nom",
+    "worlds.sortStars": "Popularité",
+    "worlds.createdBy": "Créé par",
+    "worlds.download": "Télécharger →",
+    "worlds.viewRepo": "Voir le dépôt →",
     "tag.playable": "Jouable",
     "tag.unstable": "Build instable",
     "tag.beta": "Bêta",
@@ -340,6 +366,58 @@ function setupCopy() {
   });
 }
 
+function setupWorldsCatalog() {
+  const grid = document.querySelector("[data-worlds-grid]");
+  if (!grid) return;
+
+  const cards = Array.from(grid.querySelectorAll(".world-tile"));
+  const search = document.querySelector("[data-worlds-search]");
+  const sort = document.querySelector("[data-worlds-sort]");
+  const chips = document.querySelectorAll("[data-filter]");
+  let filter = "all";
+
+  function apply() {
+    const q = (search?.value || "").trim().toLowerCase();
+    cards.forEach((card) => {
+      const status = card.getAttribute("data-status") || "";
+      const hay = [
+        card.getAttribute("data-name") || "",
+        card.getAttribute("data-creator") || "",
+        card.textContent || ""
+      ].join(" ").toLowerCase();
+      const statusOk = filter === "all" || status === filter || (filter === "dev" && (status === "dev" || status === "soon"));
+      const searchOk = !q || hay.includes(q);
+      card.style.display = statusOk && searchOk ? "" : "none";
+    });
+
+    const mode = sort?.value || "latest";
+    const visible = cards.filter((c) => c.style.display !== "none");
+    visible.sort((a, b) => {
+      if (mode === "name") {
+        return (a.getAttribute("data-name") || "").localeCompare(b.getAttribute("data-name") || "");
+      }
+      if (mode === "stars") {
+        return Number(b.getAttribute("data-stars") || 0) - Number(a.getAttribute("data-stars") || 0);
+      }
+      return Number(b.getAttribute("data-date") || 0) - Number(a.getAttribute("data-date") || 0);
+    });
+    visible.forEach((card) => grid.appendChild(card));
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      filter = chip.getAttribute("data-filter") || "all";
+      chips.forEach((c) => c.classList.toggle("is-active", c === chip));
+      apply();
+    });
+  });
+
+  search?.addEventListener("input", apply);
+  sort?.addEventListener("change", apply);
+  apply();
+}
+
 setupLang();
 setupSearch();
 setupCopy();
+setupWorldsCatalog();

@@ -1,10 +1,10 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Worlds — Synthorium Multiworld</title>
-  <meta name="description" content="Synthorium multiworld projects.">
+  <meta name="description" content="Synthorium multiworld projects catalog.">
   <link rel="icon" href="assets/favicon.ico" sizes="any">
   <link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,10 +22,10 @@
       </a>
       <div class="nav-right">
         <div class="nav-tabs">
-          <a href="worlds.html" aria-current="page" data-i18n="nav.worlds">Worlds</a>
-          <a href="rules.html" data-i18n="nav.rules">Rules</a>
+          <a href="worlds.html" aria-current="page" data-i18n="nav.worlds">Mondes</a>
+          <a href="rules.html" data-i18n="nav.rules">Règles</a>
           <a href="staff.html" data-i18n="nav.staff">Staff</a>
-          <a href="license.html" data-i18n="nav.license">License</a>
+          <a href="license.html" data-i18n="nav.license">Licence</a>
         </div>
         <div class="nav-actions">
           <a class="nav-icon" href="https://github.com/LechapelierHD" target="_blank" rel="noopener" aria-label="GitHub">
@@ -49,96 +49,182 @@
     </nav>
   </header>
 
-  <main class="page-main">
-    <header class="page-hero">
-      <p class="eyebrow" data-i18n="worlds.eyebrow">Catalog</p>
-      <h1 class="page-title" data-i18n="worlds.heading">Worlds</h1>
-      <p class="page-intro" data-i18n="worlds.intro">Multiworld projects connected to Synthorium.</p>
+  <main class="page-main worlds-catalog">
+    <header class="catalog-hero">
+      <div class="catalog-hero-copy">
+        <span class="catalog-pill" data-i18n="worlds.eyebrow">Catalogue</span>
+        <h1 class="page-title" data-i18n="worlds.heading">Mondes</h1>
+        <p class="page-intro" data-i18n="worlds.intro">Projets multiworld liés à Synthorium.</p>
+      </div>
+
+      <div class="catalog-toolbar">
+        <label class="catalog-search catalog-search--wide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+          <input type="search" data-worlds-search data-i18n-placeholder="worlds.searchPlaceholder" placeholder="Rechercher un monde, un jeu ou un créateur…">
+        </label>
+        <div class="catalog-filters" role="group" aria-label="Filters">
+          <button type="button" class="filter-chip is-active" data-filter="all" data-i18n="worlds.filterAll">Tous</button>
+          <button type="button" class="filter-chip" data-filter="playable" data-i18n="worlds.filterPlayable">Jouables</button>
+          <button type="button" class="filter-chip" data-filter="dev" data-i18n="worlds.filterDev">En développement</button>
+          <button type="button" class="filter-chip" data-filter="soon" data-i18n="worlds.filterSoon">Bientôt</button>
+          <label class="catalog-sort">
+            <span data-i18n="worlds.sortLabel">Trier :</span>
+            <select data-worlds-sort>
+              <option value="latest" data-i18n="worlds.sortLatest">Récent</option>
+              <option value="name" data-i18n="worlds.sortName">Nom</option>
+              <option value="stars" data-i18n="worlds.sortStars">Popularité</option>
+            </select>
+          </label>
+        </div>
+      </div>
     </header>
 
-    <div class="world-board" role="list">
-      <a class="world-card" href="worlds-requiem.html" role="listitem">
-        <div class="world-card-body">
+    <div class="worlds-grid" data-worlds-grid>
+      <article class="world-tile" data-status="playable" data-name="resident evil requiem" data-creator="chapelierhd" data-stars="128" data-date="4">
+        <a class="world-tile-media" href="worlds-requiem.html">
+          <img src="assets/worlds/re9.png" width="640" height="360" alt="Resident Evil Requiem">
+        </a>
+        <div class="world-tile-body">
           <div class="world-tags">
-            <span class="badge badge-wip" data-i18n="tag.playable">Playable</span>
-            <span class="badge badge-muted" data-i18n="tag.unstable">Unstable Build</span>
-            <span class="badge badge-ap" data-i18n="tag.beta">Beta</span>
+            <span class="badge badge-beta" data-i18n="tag.playable">Jouable</span>
+            <span class="badge badge-muted" data-i18n="tag.unstable">Build instable</span>
+            <span class="badge badge-wip" data-i18n="tag.beta">Bêta</span>
           </div>
-          <h2>Resident Evil Requiem</h2>
-          <p class="world-card-meta">
-            <span class="world-author">ChapelierHD</span>
-            <span data-i18n="world.meta">Development updates and official patches</span>
+          <h2><a href="worlds-requiem.html">Resident Evil Requiem</a></h2>
+          <p class="world-creator">
+            <img src="assets/logo.png" width="18" height="18" alt="">
+            <span data-i18n="worlds.createdBy">Créé par</span>
+            <strong>ChapelierHD</strong>
           </p>
+          <p class="world-desc" data-i18n="requiem.intro">Client Archipelago et apworld pour Resident Evil Requiem. Mises à jour, patchs et options YAML.</p>
+          <div class="apworld-box">
+            <code>requiem.apworld</code>
+            <button type="button" data-copy="requiem.apworld" aria-label="Copy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            </button>
+          </div>
+          <div class="world-tile-footer">
+            <div class="game-stats" aria-hidden="true">
+              <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.3 6.2 20.5l1.6-6.5L3 9.8l6.7-.5L12 3l2.3 6.3 6.7.5-4.8 4.2 1.6 6.5z"/></svg>128</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M17 4v16M7 12h10"/></svg>42</span>
+            </div>
+            <a class="btn btn-download" href="https://lechapelierhd.github.io/Re9-AP-site/" target="_blank" rel="noopener" data-i18n="worlds.download">Télécharger →</a>
+          </div>
         </div>
-        <div class="world-card-art" aria-hidden="true">
-          <img src="assets/worlds/re9.png" width="84" height="84" alt="">
-        </div>
-      </a>
+      </article>
 
-      <a class="world-card" href="worlds-village.html" role="listitem">
-        <div class="world-card-body">
+      <article class="world-tile" data-status="playable" data-name="resident evil village" data-creator="chapelierhd" data-stars="96" data-date="3">
+        <a class="world-tile-media" href="worlds-village.html">
+          <img src="assets/worlds/re8.png" width="640" height="360" alt="Resident Evil Village">
+        </a>
+        <div class="world-tile-body">
           <div class="world-tags">
-            <span class="badge badge-wip" data-i18n="tag.playable">Playable</span>
-            <span class="badge badge-muted" data-i18n="tag.unstable">Unstable Build</span>
-            <span class="badge badge-ap" data-i18n="tag.beta">Beta</span>
+            <span class="badge badge-beta" data-i18n="tag.playable">Jouable</span>
+            <span class="badge badge-muted" data-i18n="tag.unstable">Build instable</span>
+            <span class="badge badge-wip" data-i18n="tag.beta">Bêta</span>
           </div>
-          <h2>Resident Evil Village</h2>
-          <p class="world-card-meta">
-            <span class="world-author">ChapelierHD</span>
-            <span data-i18n="world.meta">Development updates and official patches</span>
+          <h2><a href="worlds-village.html">Resident Evil Village</a></h2>
+          <p class="world-creator">
+            <img src="assets/logo.png" width="18" height="18" alt="">
+            <span data-i18n="worlds.createdBy">Créé par</span>
+            <strong>ChapelierHD</strong>
           </p>
+          <p class="world-desc" data-i18n="village.intro">Client Archipelago et apworld pour Resident Evil Village. Mises à jour, patchs et options YAML.</p>
+          <div class="apworld-box">
+            <code>village.apworld</code>
+            <button type="button" data-copy="village.apworld" aria-label="Copy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            </button>
+          </div>
+          <div class="world-tile-footer">
+            <div class="game-stats" aria-hidden="true">
+              <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.3 6.2 20.5l1.6-6.5L3 9.8l6.7-.5L12 3l2.3 6.3 6.7.5-4.8 4.2 1.6 6.5z"/></svg>96</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M17 4v16M7 12h10"/></svg>31</span>
+            </div>
+            <a class="btn btn-download" href="https://lechapelierhd.github.io/Re8-AP-site/" target="_blank" rel="noopener" data-i18n="worlds.download">Télécharger →</a>
+          </div>
         </div>
-        <div class="world-card-art" aria-hidden="true">
-          <img src="assets/worlds/re8.png" width="84" height="84" alt="">
-        </div>
-      </a>
+      </article>
 
-      <a class="world-card" href="worlds-bioshock1.html" role="listitem">
-        <div class="world-card-body">
+      <article class="world-tile" data-status="playable" data-name="bioshock 1 remake remastered" data-creator="chapelierhd" data-stars="74" data-date="2">
+        <a class="world-tile-media" href="worlds-bioshock1.html">
+          <img src="assets/worlds/bioshock1.png" width="640" height="360" alt="BioShock 1 Remake">
+        </a>
+        <div class="world-tile-body">
           <div class="world-tags">
-            <span class="badge badge-wip" data-i18n="tag.playable">Playable</span>
-            <span class="badge badge-muted" data-i18n="tag.unstable">Unstable Build</span>
-            <span class="badge badge-dev" data-i18n="tag.dev">Dev-Build</span>
+            <span class="badge badge-playable" data-i18n="tag.playable">Jouable</span>
+            <span class="badge badge-muted" data-i18n="tag.unstable">Build instable</span>
+            <span class="badge badge-dev" data-i18n="tag.dev">Build dev</span>
           </div>
-          <h2>BioShock 1 Remake</h2>
-          <p class="world-card-meta">
-            <span class="world-author">ChapelierHD</span>
-            <span data-i18n="world.meta">Development updates and official patches</span>
+          <h2><a href="worlds-bioshock1.html">BioShock 1 Remake</a></h2>
+          <p class="world-creator">
+            <img src="assets/logo.png" width="18" height="18" alt="">
+            <span data-i18n="worlds.createdBy">Créé par</span>
+            <strong>ChapelierHD</strong>
           </p>
+          <p class="world-desc" data-i18n="bs1.intro">Client Archipelago et apworld pour BioShock 1 Remake. Mises à jour, patchs et options YAML.</p>
+          <div class="apworld-box">
+            <code>bioshock1_remake.apworld</code>
+            <button type="button" data-copy="bioshock1_remake.apworld" aria-label="Copy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            </button>
+          </div>
+          <div class="world-tile-footer">
+            <div class="game-stats" aria-hidden="true">
+              <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.3 6.2 20.5l1.6-6.5L3 9.8l6.7-.5L12 3l2.3 6.3 6.7.5-4.8 4.2 1.6 6.5z"/></svg>74</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M17 4v16M7 12h10"/></svg>19</span>
+            </div>
+            <a class="btn btn-download" href="https://lechapelierhd.github.io/BioShock1-AP-site/" target="_blank" rel="noopener" data-i18n="worlds.download">Télécharger →</a>
+          </div>
         </div>
-        <div class="world-card-art" aria-hidden="true">
-          <img src="assets/worlds/bioshock1.png" width="84" height="84" alt="">
-        </div>
-      </a>
+      </article>
 
-      <a class="world-card world-card--soon" href="worlds-bioshock2.html" role="listitem">
-        <div class="world-card-body">
+      <article class="world-tile" data-status="soon" data-name="bioshock 2 remastered" data-creator="chapelierhd" data-stars="21" data-date="1">
+        <a class="world-tile-media" href="worlds-bioshock2.html">
+          <img src="assets/worlds/bioshock2.png" width="640" height="360" alt="BioShock 2 Remastered">
+        </a>
+        <div class="world-tile-body">
           <div class="world-tags">
-            <span class="badge badge-dev" data-i18n="tag.soon">Coming soon</span>
-            <span class="badge badge-muted" data-i18n="tag.dev">Dev-Build</span>
+            <span class="badge badge-muted" data-i18n="tag.soon">Prochainement</span>
+            <span class="badge badge-dev" data-i18n="tag.dev">Build dev</span>
           </div>
-          <h2>BioShock 2 Remastered</h2>
-          <p class="world-card-meta">
-            <span class="world-author">ChapelierHD</span>
-            <span data-i18n="tag.soon">Coming soon</span>
+          <h2><a href="worlds-bioshock2.html">BioShock 2 Remastered</a></h2>
+          <p class="world-creator">
+            <img src="assets/logo.png" width="18" height="18" alt="">
+            <span data-i18n="worlds.createdBy">Créé par</span>
+            <strong>ChapelierHD</strong>
           </p>
+          <p class="world-desc" data-i18n="bs2.intro">Client Archipelago et apworld pour BioShock 2 Remastered. Bientôt — développement en cours.</p>
+          <div class="apworld-box">
+            <code>bioshock2.apworld</code>
+            <button type="button" data-copy="bioshock2.apworld" aria-label="Copy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            </button>
+          </div>
+          <div class="world-tile-footer">
+            <div class="game-stats" aria-hidden="true">
+              <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.3 6.2 20.5l1.6-6.5L3 9.8l6.7-.5L12 3l2.3 6.3 6.7.5-4.8 4.2 1.6 6.5z"/></svg>21</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M17 4v16M7 12h10"/></svg>5</span>
+            </div>
+            <a class="btn btn-secondary btn-repo" href="worlds-bioshock2.html" data-i18n="worlds.viewRepo">Voir le dépôt →</a>
+          </div>
         </div>
-        <div class="world-card-art" aria-hidden="true">
-          <img src="assets/worlds/bioshock2.png" width="84" height="84" alt="">
-        </div>
-      </a>
+      </article>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <p class="footer-disclaimer" data-i18n="footer.disclaimer">Synthorium Multiworld — Projet communautaire open-source (Licence MIT). Non affilié à l'équipe officielle Archipelago.</p>
+    <div class="footer-inner footer-inner--split">
+      <p class="footer-disclaimer" data-i18n="footer.disclaimer">
+        Synthorium Multiworld — Projet communautaire open-source (Licence MIT). Non affilié à l'équipe officielle Archipelago.
+      </p>
       <div class="footer-links">
-        <a href="worlds.html" data-i18n="nav.worlds">Worlds</a>
-        <a href="rules.html" data-i18n="nav.rules">Rules</a>
-        <a href="staff.html" data-i18n="nav.staff">Staff</a>
-        <a href="license.html" data-i18n="nav.license">License</a>
+        <a href="https://github.com/LechapelierHD/Synthorium-site" target="_blank" rel="noopener">GitHub</a>
         <a href="https://discord.gg/sTwHsm8y7U" target="_blank" rel="noopener">Discord</a>
+        <a href="./" data-i18n="nav.home">Accueil</a>
+        <a href="license.html" data-i18n="nav.license">Licence</a>
       </div>
     </div>
   </footer>
