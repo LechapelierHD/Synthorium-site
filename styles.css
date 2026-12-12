@@ -728,7 +728,19 @@ img { max-width: 100%; height: auto; display: block; }
   display: flex;
   flex-wrap: wrap;
   gap: 0.85rem;
-  margin-top: 1.35rem;
+  margin-top: 1.75rem;
+}
+
+.contribute-page-grid {
+  margin-bottom: 2rem;
+}
+
+.contribute-steps {
+  margin-top: 0.5rem;
+}
+
+.contribute-steps .section-title {
+  margin-bottom: 1rem;
 }
 
 .quick-card .text-link {
