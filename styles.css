@@ -717,8 +717,27 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* Support strip */
+.contribute-lead {
+  margin: -0.35rem 0 1.25rem;
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.contribute-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+}
+
+.quick-card .text-link {
+  margin-top: 0.85rem;
+}
+
 .support-strip {
   margin-top: 1.5rem;
+  scroll-margin-top: 90px;
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: 1.15rem;
