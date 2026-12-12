@@ -470,8 +470,21 @@ function setupBackdrop() {
   const wrap = document.createElement("div");
   wrap.className = "mw-backdrop";
   wrap.setAttribute("aria-hidden", "true");
-  wrap.innerHTML = '<img src="assets/mw-bg-multimonde.jpg" alt="">';
+  wrap.innerHTML = '<div class="mw-stage"><img src="assets/mw-bg-multimonde.jpg?v=noperso" alt=""><video muted loop playsinline preload="auto" poster="assets/mw-bg-multimonde.jpg?v=noperso"><source src="assets/mw-bg-multimonde.mp4?v=noperso" type="video/mp4"></video></div>';
   document.body.prepend(wrap);
+
+  const video = wrap.querySelector("video");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!reduce.matches) {
+    video.muted = true;
+    video.play().then(() => wrap.classList.add("is-live")).catch(() => {});
+    window.addEventListener("pointermove", (ev) => {
+      const x = ((ev.clientX / window.innerWidth) - 0.5) * 18;
+      const y = ((ev.clientY / window.innerHeight) - 0.5) * 12;
+      wrap.style.setProperty("--mw-x", x.toFixed(1) + "px");
+      wrap.style.setProperty("--mw-y", y.toFixed(1) + "px");
+    }, { passive: true });
+  }
 }
 
 setupLang();
