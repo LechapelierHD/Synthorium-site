@@ -68,22 +68,55 @@ body {
 .mw-backdrop img,
 .mw-backdrop video {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
   max-width: none;
   object-fit: cover;
   object-position: center 40%;
   display: block;
+  transform-origin: center center;
+  animation: mw-drift 16s ease-in-out infinite alternate, mw-breath 7s ease-in-out infinite;
 }
 
 .mw-backdrop video {
-  opacity: 0;
-  transition: opacity 0.6s var(--ease);
+  opacity: 1;
 }
 
-.mw-backdrop.is-live video {
-  opacity: 1;
+.mw-fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.mw-orb {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  filter: blur(28px);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  animation: mw-float 9s ease-in-out infinite;
+}
+
+.mw-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #d9fff2;
+  box-shadow: 0 0 8px rgba(125, 255, 210, 0.95);
+  animation: mw-twinkle 2.8s ease-in-out infinite;
+}
+
+.mw-trail {
+  position: absolute;
+  height: 3px;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.95), rgba(56, 189, 248, 0.9), transparent);
+  filter: blur(1px);
+  animation: mw-trail 6.5s linear infinite;
 }
 
 .mw-backdrop::after {
@@ -91,13 +124,53 @@ body {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(7, 8, 15, 0.16) 0%, rgba(7, 8, 15, 0.38) 22%, rgba(7, 8, 15, 0.58) 50%, rgba(7, 8, 15, 0.38) 78%, rgba(7, 8, 15, 0.16) 100%),
-    linear-gradient(180deg, rgba(7, 8, 15, 0.28) 0%, rgba(7, 8, 15, 0.18) 28%, rgba(7, 8, 15, 0.42) 70%, rgba(7, 8, 15, 0.74) 100%),
-    radial-gradient(ellipse 55% 40% at 50% 20%, rgba(52, 211, 153, 0.16), transparent 65%);
+    linear-gradient(90deg, rgba(7, 8, 15, 0.12) 0%, rgba(7, 8, 15, 0.32) 22%, rgba(7, 8, 15, 0.5) 50%, rgba(7, 8, 15, 0.32) 78%, rgba(7, 8, 15, 0.12) 100%),
+    linear-gradient(180deg, rgba(7, 8, 15, 0.22) 0%, rgba(7, 8, 15, 0.14) 28%, rgba(7, 8, 15, 0.36) 70%, rgba(7, 8, 15, 0.7) 100%),
+    radial-gradient(ellipse 55% 40% at 50% 20%, rgba(52, 211, 153, 0.2), transparent 65%);
+  animation: mw-veil 6s ease-in-out infinite alternate;
+}
+
+@keyframes mw-drift {
+  from { transform: scale(1.02) translate3d(-3.2%, -1.8%, 0); }
+  to { transform: scale(1.12) translate3d(3.4%, 2.2%, 0); }
+}
+
+@keyframes mw-breath {
+  0%, 100% { filter: saturate(1.12) brightness(0.96); }
+  50% { filter: saturate(1.28) brightness(1.12); }
+}
+
+@keyframes mw-veil {
+  from { opacity: 1; }
+  to { opacity: 0.82; }
+}
+
+@keyframes mw-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(42px, -48px, 0) scale(1.18); }
+}
+
+@keyframes mw-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1.6); }
+}
+
+@keyframes mw-trail {
+  0% { transform: translate3d(-30%, 0, 0); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: translate3d(80%, 0, 0); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mw-backdrop video { display: none; }
+  .mw-backdrop img,
+  .mw-backdrop video,
+  .mw-orb,
+  .mw-star,
+  .mw-trail,
+  .mw-backdrop::after {
+    animation: none !important;
+  }
 }
 
 a { color: inherit; }

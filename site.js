@@ -470,7 +470,43 @@ function setupBackdrop() {
   const wrap = document.createElement("div");
   wrap.className = "mw-backdrop";
   wrap.setAttribute("aria-hidden", "true");
-  wrap.innerHTML = '<div class="mw-stage"><img src="assets/mw-bg-multimonde.jpg?v=noperso" alt=""><video muted loop playsinline preload="auto" poster="assets/mw-bg-multimonde.jpg?v=noperso"><source src="assets/mw-bg-multimonde.mp4?v=noperso" type="video/mp4"></video></div>';
+  wrap.innerHTML = '<div class="mw-stage"><img src="assets/mw-bg-multimonde.jpg?v=anim3" alt=""><video muted loop playsinline autoplay preload="auto" poster="assets/mw-bg-multimonde.jpg?v=anim3"><source src="assets/mw-bg-multimonde.mp4?v=anim3" type="video/mp4"></video><div class="mw-fx"></div></div>';
+  const fx = wrap.querySelector(".mw-fx");
+  for (let i = 0; i < 36; i++) {
+    const star = document.createElement("span");
+    star.className = "mw-star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 2.8 + "s";
+    fx.appendChild(star);
+  }
+  [
+    ["10%", "16%", "#34d399", "8s", "0s"],
+    ["72%", "12%", "#38bdf8", "10s", "-2s"],
+    ["40%", "54%", "#818cf8", "9s", "-4s"],
+    ["82%", "64%", "#34d399", "11s", "-1s"]
+  ].forEach(([left, top, color, dur, delay]) => {
+    const orb = document.createElement("span");
+    orb.className = "mw-orb";
+    orb.style.left = left;
+    orb.style.top = top;
+    orb.style.background = color;
+    orb.style.animationDuration = dur;
+    orb.style.animationDelay = delay;
+    fx.appendChild(orb);
+  });
+  [
+    ["6%", "34%", "0s"],
+    ["48%", "22%", "-2s"],
+    ["58%", "62%", "-4s"]
+  ].forEach(([left, top, delay]) => {
+    const trail = document.createElement("span");
+    trail.className = "mw-trail";
+    trail.style.left = left;
+    trail.style.top = top;
+    trail.style.animationDelay = delay;
+    fx.appendChild(trail);
+  });
   document.body.prepend(wrap);
 
   const video = wrap.querySelector("video");
